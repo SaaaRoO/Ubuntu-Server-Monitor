@@ -1,4 +1,4 @@
-# Ubuntu Server Monitor API
+﻿# Ubuntu Server Monitor API
 
 A high-performance FastAPI application for monitoring Ubuntu server information and metrics. Designed with best practices for production use, including proper code structure, caching, and comprehensive documentation.
 
@@ -25,24 +25,31 @@ A high-performance FastAPI application for monitoring Ubuntu server information 
 
 ### Project Structure
 ```
-interview_task/
+Ubuntu-Server-Monitor/
 ├── app/
+│   ├── __init__.py
 │   ├── main.py                 # FastAPI application entry point
 │   ├── config.py               # Configuration settings
-│   ├── models/                 # Pydantic models
-│   │   ├── host.py
-│   │   └── metrics.py
-│   ├── services/               # Business logic
-│   │   ├── system_info.py
-│   │   └── metrics_collector.py
-│   ├── api/                    # API endpoints
-│   │   └── v1/
-│   │       ├── host.py
-│   │       └── metrics.py
-│   └── utils/                  # Utilities
-│       └── cache.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── host.py             # Host details models
+│   │   └── metrics.py           # Metrics models
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── system_info.py      # System information gathering
+│   │   └── metrics_collector.py # Metrics collection
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── v1/
+│   │   │   ├── __init__.py
+│   │   │   ├── host.py         # Host details endpoints
+│   │   │   └── metrics.py      # Metrics endpoints
+│   └── utils/
+│       ├── __init__.py
+│       └── cache.py            # Caching utilities
 ├── requirements.txt
 ├── .env.example
+├── .gitignore
 └── README.md
 ```
 
@@ -270,29 +277,29 @@ setInterval(async () => {
 ## Best Practices Implemented
 
 ### Code Structure
-- ✅ Separation of concerns (models, services, API)
-- ✅ Modular design with clear responsibilities
-- ✅ Versioned API endpoints (`/api/v1/`)
-- ✅ Type hints throughout
-- ✅ Pydantic models for validation
+- Γ£à Separation of concerns (models, services, API)
+- Γ£à Modular design with clear responsibilities
+- Γ£à Versioned API endpoints (`/api/v1/`)
+- Γ£à Type hints throughout
+- Γ£à Pydantic models for validation
 
 ### Performance
-- ✅ Async/await for non-blocking operations
-- ✅ Intelligent caching with TTL
-- ✅ Efficient data structures (deque for history)
-- ✅ Minimal external dependencies
+- Γ£à Async/await for non-blocking operations
+- Γ£à Intelligent caching with TTL
+- Γ£à Efficient data structures (deque for history)
+- Γ£à Minimal external dependencies
 
 ### Documentation
-- ✅ Comprehensive README
-- ✅ API documentation via FastAPI/Swagger
-- ✅ Type hints and docstrings
-- ✅ Example responses
+- Γ£à Comprehensive README
+- Γ£à API documentation via FastAPI/Swagger
+- Γ£à Type hints and docstrings
+- Γ£à Example responses
 
 ### Security
-- ✅ CORS configuration
-- ✅ Input validation via Pydantic
-- ✅ Error handling
-- ✅ Environment-based configuration
+- Γ£à CORS configuration
+- Γ£à Input validation via Pydantic
+- Γ£à Error handling
+- Γ£à Environment-based configuration
 
 ## Development
 
