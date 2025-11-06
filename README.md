@@ -228,51 +228,8 @@ Health check endpoint.
 
 ## Frontend Integration
 
-The API responses are designed to be consumed directly by frontend graphing libraries:
+The API responses are designed to be consumed directly by frontend graphing libraries
 
-### Example: Chart.js Integration
-
-```javascript
-// Fetch metrics history
-const response = await fetch('http://localhost:8000/api/v1/metrics/history');
-const data = await response.json();
-
-// Create chart
-const chart = new Chart(ctx, {
-  type: 'line',
-  data: {
-    labels: data.timestamps,
-    datasets: [
-      {
-        label: 'CPU Utilization %',
-        data: data.cpu_utilization,
-        borderColor: 'rgb(75, 192, 192)',
-      },
-      {
-        label: 'Memory Utilization %',
-        data: data.memory_utilization,
-        borderColor: 'rgb(255, 99, 132)',
-      }
-    ]
-  }
-});
-```
-
-### Example: Real-time Updates
-
-```javascript
-// Poll for updates every 2 seconds
-setInterval(async () => {
-  const response = await fetch('http://localhost:8000/api/v1/metrics/system');
-  const metrics = await response.json();
-  
-  // Update charts
-  updateCPUChart(metrics.cpu.utilization_percent);
-  updateMemoryChart(metrics.memory.utilization_percent);
-  updateNetworkChart(metrics.network.tx_rate, metrics.network.rx_rate);
-  updateIOPSChart(metrics.iops.total_iops);
-}, 2000);
-```
 
 ## Best Practices Implemented
 
@@ -327,31 +284,9 @@ flake8 app/
 mypy app/
 ```
 
-## Production Deployment
 
-### Using Gunicorn with Uvicorn Workers
-```bash
-pip install gunicorn
 
-gunicorn app.main:app \
-  --workers 4 \
-  --worker-class uvicorn.workers.UvicornWorker \
-  --bind 0.0.0.0:8000
-```
 
-### Docker Deployment
-```dockerfile
-FROM python:3.11-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY app/ ./app/
-
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
 
 ### Environment Variables
 - `APP_NAME`: Application name
