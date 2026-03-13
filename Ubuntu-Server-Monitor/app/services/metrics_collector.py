@@ -93,7 +93,7 @@ class MetricsCollector:
         
         # Calculate IOPS
         time_delta = (current_time - self._last_disk_time).total_seconds()
-        if time_delta > 0:
+        if time_delta > 0 and self._last_disk_io is not None:
             read_iops = (current_io.read_count - self._last_disk_io.read_count) / time_delta
             write_iops = (current_io.write_count - self._last_disk_io.write_count) / time_delta
         else:
