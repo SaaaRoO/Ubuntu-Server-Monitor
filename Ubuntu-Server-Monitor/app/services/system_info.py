@@ -28,7 +28,9 @@ class SystemInfoService:
                 timeout=5
             )
             if result.returncode == 0:
-                return result.stdout.split(':\t')[1].strip()
+                _, sep, value = result.stdout.partition(':')
+                if sep:
+                    return value.strip()
         except Exception:
             pass
         
@@ -48,18 +50,21 @@ class SystemInfoService:
             model = "Unknown"
             for line in cpuinfo.split('\n'):
                 if 'model name' in line.lower():
-                    model = line.split(':')[1].strip()
+                    _, sep, value = line.partition(':')
+                    if sep:
+                        model = value.strip()
                     break
             
             # Get physical CPU count
             physical_cpus = len(set(
-                line.split(':')[1].strip()
+                line.partition(':')[2].strip()
                 for line in cpuinfo.split('\n')
-                if 'physical id' in line.lower()
+                if 'physical id' in line.lower() and ':' in line
             )) or 1
             
             # Get cores per CPU
-            cores_per_cpu = psutil.cpu_count(logical=False) // physical_cpus or 1
+            logical_cores = psutil.cpu_count(logical=False)
+            cores_per_cpu = (logical_cores // physical_cpus) if logical_cores is not None else 1
             
             # Total cores
             total_cores = psutil.cpu_count(logical=False) or psutil.cpu_count()
@@ -133,9 +138,11 @@ class SystemInfoService:
         try:
             # Connect to a remote address to determine local IP
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            s.connect(('8.8.8.8', 80))
-            ip = s.getsockname()[0]
-            s.close()
+            try:
+                s.connect(('8.8.8.8', 80))
+                ip = s.getsockname()[0]
+            finally:
+                s.close()
             return ip
         except Exception:
             # Fallback: get first non-loopback IP
